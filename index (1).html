@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aapke liye ek chhoti si duniya</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Mukta,sans-serif;background:#2a0f3d;color:#fff4dc;overflow:hidden;text-align:center}
+#app{position:relative;height:100vh;height:100dvh;max-width:520px;margin:auto;overflow:hidden;background:linear-gradient(#2a0f3d,#8a2448 60%,#e8813a);transition:background 1s}
+#app.garden{background:linear-gradient(#6fc3e8,#d9f3ff 55%,#5c9e47 56%,#2f6b2c)}
+h1,h2{font-family:'Yatra One',serif;font-weight:400;padding:24px 14px 6px;color:#ffd66b;text-shadow:0 3px 12px #0008;font-size:2rem}
+.garden h2{color:#7a1f4b;text-shadow:none}
+.scene{display:none;position:relative;z-index:3;animation:in .8s}
+.scene.on{display:block}
+@keyframes in{from{opacity:0}}
+button{font:700 1.05rem Mukta,sans-serif;border:0;border-radius:40px;padding:11px 24px;margin:6px;background:linear-gradient(#ffe08a,#f2a31b);color:#4a1030;box-shadow:0 5px 14px #0006;cursor:pointer;transition:transform .3s}
+button:disabled{filter:grayscale(1);opacity:.5}
+#girl{position:absolute;bottom:90px;left:-30%;width:150px;z-index:2;transition:left 4s linear}
+#girl svg{width:100%;overflow:visible}
+.walk{animation:bob .5s infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.walk .f1{animation:step .5s infinite}.walk .f2{animation:step .5s .25s infinite}
+@keyframes step{50%{transform:translate(8px,-7px)}}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{96%{transform:scaleY(.1)}}
+.arm{display:none}
+[data-p=down] .down,[data-p=namaste] .namaste,[data-p=hold] .hold{display:block}
+.namaste.arm{animation:fold 1s}
+@keyframes fold{from{opacity:0;transform:translateY(25px)}}
+.friend{position:absolute;bottom:90px;width:105px;z-index:1;animation:pop 1s}
+@keyframes pop{from{opacity:0;transform:translateY(60px)}}
+#thali{position:absolute;left:calc(50% - 45px);bottom:190px;width:90px;z-index:4;display:none}
+#thali.spin{animation:orbit 2s linear infinite}
+@keyframes orbit{0%{transform:translate(0,-60px)}25%{transform:translate(55px,0)}50%{transform:translate(0,45px)}75%{transform:translate(-55px,0)}100%{transform:translate(0,-60px)}}
+.flame{animation:fl .3s infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes fl{to{transform:scale(.8,1.2)}}
+.arch{width:190px;height:170px;margin:6px auto;border:8px double #ffd66b;border-radius:100px 100px 0 0;display:flex;align-items:center;justify-content:center;font-size:5rem;box-shadow:0 0 40px #ffb52e,inset 0 0 30px #ffb52e;overflow:hidden}
+.arch img{position:absolute;width:174px;height:162px;object-fit:cover;border-radius:90px 90px 0 0}
+.fx{position:absolute;pointer-events:none;z-index:5;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(100vh) rotate(360deg)}}
+.bed{position:absolute;bottom:14px;width:100%;display:flex;justify-content:space-around;z-index:4}
+.bed button{background:none;box-shadow:none;font-size:2.6rem;padding:0;margin:0}
+.fly{position:absolute;font-size:2.4rem;z-index:6;transition:all 1s ease-in-out}
+.low{position:fixed;bottom:12px;left:0;right:0}
+input{font:1.1rem Mukta;padding:11px 16px;border-radius:30px;border:2px solid #ffd66b;width:80%;max-width:300px}
+#no{position:relative;z-index:9;background:#fff}
+@media(max-height:650px){#girl{width:115px}.arch{height:120px}.arch img{height:112px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <section class="scene on">
+  <h1>देवी जी की जय हो 🙏</h1>
+  <div class="arch">🪷<img src="devi.jpg" alt="Devi Maa" onerror="this.remove()"></div>
+  <button class="low" style="width:220px;margin:auto" onclick="go(1)">Aage badhein</button>
+ </section>
+ <section class="scene">
+  <h2>Mata ki aarti</h2>
+  <button id="aBtn" onclick="aarti()">Aarti karein 🪔</button>
+  <button id="pBtn" onclick="prasad()" disabled>Prasad lein 🍬</button>
+  <p id="msg">Pehle aarti karein</p>
+  <button id="n1" onclick="go(2)" hidden>Phoolon ka bageecha 🌸</button>
+ </section>
+ <section class="scene">
+  <h2>Khushiyon ki bagiya</h2>
+  <p style="color:#4a1030">Koi ek phool chuniye</p>
+  <button id="n2" onclick="go(3)" hidden>Ek mannat maangein ✨</button>
+ </section>
+ <section class="scene">
+  <h2>Mannat ka diya</h2>
+  <p>Aankhein band kijiye, wish maangiye, phir diya udaiye</p>
+  <button onclick="wish(this)">Diya udaayein 🏮</button>
+  <button id="n3" onclick="go(4)" hidden>Ek aakhri sawaal 💌</button>
+ </section>
+ <section class="scene">
+  <h2>Kya aap mujhe ek nickname dengi?</h2>
+  <button id="yes" onclick="go(5)">Yes 😊</button>
+  <button id="no" onclick="nope()">No</button>
+ </section>
+ <section class="scene">
+  <h2>Shukriya! 🎉</h2>
+  <p>Mere liye ek nickname likhiye, wo mujhe bhej diya jayega</p>
+  <p><input id="name" maxlength="50" placeholder="Mera nickname"></p>
+  <button id="send" onclick="send()">Bhejein 💌</button>
+  <p id="status"></p>
+ </section>
+ <div id="girl" data-p="down"></div>
+ <svg id="thali" viewBox="0 0 90 60"><ellipse cx="45" cy="42" rx="43" ry="15" fill="#d8a32b" stroke="#fff0a8" stroke-width="3"/><path d="M33 36h24l-5 9H38z" fill="#9c4a1f"/><path class="flame" d="M45 36q-11-12 0-29 11 17 0 29" fill="#ffd23f"/><circle cx="18" cy="41" r="6" fill="#ff7a1a"/><circle cx="72" cy="41" r="6" fill="#e2364f"/></svg>
+</div>
+<script>
+// Google Apps Script ka Web app URL yahan paste karein
+const SHEET_URL = "";
+const $ = id => document.getElementById(id), app = $('app'), girl = $('girl');
+
+function person(dress, scarf){
+ const arm = d => `<path d="${d}" fill="none" stroke="#e9ad86" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+ return `<svg viewBox="0 0 120 240">
+ <path d="M33 45Q30 5 60 8T87 45Q95 100 82 125H38Q25 100 33 45" fill="#2b140f"/>
+ <ellipse class="f1" cx="48" cy="232" rx="9" ry="5" fill="#8c2d20"/><ellipse class="f2" cx="72" cy="232" rx="9" ry="5" fill="#8c2d20"/>
+ <path d="M45 128H75L104 225Q60 240 16 225Z" fill="${dress}"/><path d="M20 214Q60 228 100 214" stroke="#ffd66b" stroke-width="6" fill="none"/>
+ <rect x="53" y="65" width="14" height="20" fill="#dc9c76"/><path d="M42 82Q60 76 78 82L75 130H45Z" fill="${dress}"/>
+ <ellipse cx="60" cy="45" rx="23" ry="28" fill="#f0b891"/><path d="M36 45Q35 14 62 17Q82 18 84 45Q67 40 60 24Q52 41 36 45" fill="#2b140f"/>
+ <ellipse class="eye" cx="51" cy="47" rx="3" ry="4" fill="#2b140f"/><ellipse class="eye" cx="69" cy="47" rx="3" ry="4" fill="#2b140f"/>
+ <circle cx="47" cy="57" r="5" fill="#e8737355"/><circle cx="73" cy="57" r="5" fill="#e8737355"/><path d="M52 61Q60 68 68 61" stroke="#a83a4a" stroke-width="2.5" fill="none"/>
+ <circle cx="60" cy="33" r="2.5" fill="#c4122f"/><circle cx="36" cy="57" r="4" fill="#ffd66b"/><circle cx="84" cy="57" r="4" fill="#ffd66b"/>
+ <path d="M42 84Q65 100 80 150L92 200" stroke="${scarf}" stroke-width="13" fill="none" opacity=".85"/>
+ <g class="arm down">${arm('M43 88L32 145')}${arm('M77 88L88 145')}</g>
+ <g class="arm namaste">${arm('M43 88L33 120L57 105')}${arm('M77 88L87 120L63 105')}<path d="M60 88l-7 18h14z" fill="#f0b891"/></g>
+ <g class="arm hold">${arm('M43 88L34 118L49 126')}${arm('M77 88L86 118L71 126')}</g></svg>`;
+}
+girl.innerHTML = person('#c81d5e','#ffb000');
+
+function walk(to, pose){
+ girl.dataset.p='down'; girl.classList.add('walk'); girl.style.left=to;
+ clearTimeout(walk.t);
+ walk.t=setTimeout(()=>{girl.classList.remove('walk');girl.dataset.p=pose},4000);
+}
+function rain(chars){
+ for(let i=0;i<30;i++){const s=document.createElement('span');s.className='fx';s.textContent=chars[i%chars.length];
+ s.style.cssText=`left:${Math.random()*95}%;top:-40px;animation-delay:${Math.random()*2}s`;app.append(s);setTimeout(()=>s.remove(),6500)}
+}
+function go(n){
+ document.querySelectorAll('.scene').forEach((s,i)=>s.classList.toggle('on',i==n));
+ document.querySelectorAll('.friend,.bed,.fly').forEach(e=>e.remove());
+ $('thali').style.display=n==1?'block':'none';
+ app.classList.toggle('garden',n==2);
+ girl.style.display=n>=4?'none':'block';
+ if(n==1){girl.dataset.p='hold'}
+ if(n==2){girl.style.transition='none';girl.style.left='-30%';girl.offsetWidth;girl.style.transition='';walk('calc(50% - 75px)','down');garden()}
+ if(n==3)girl.dataset.p='namaste';
+ if(n==5)rain(['🎉','🌸','💖']);
+}
+function aarti(){
+ $('aBtn').disabled=true;girl.dataset.p='hold';$('thali').classList.add('spin');$('msg').textContent='जय अम्बे गौरी... 🔔';
+ rain(['🌼','🌺']);
+ setTimeout(()=>{$('thali').classList.remove('spin');$('pBtn').disabled=false;$('msg').textContent='Aarti poori hui. Ab prasad lein'},8000);
+}
+function prasad(){
+ $('pBtn').disabled=true;$('thali').style.display='none';$('msg').textContent='Ye lijiye prasad, Mata aapko khush rakhein 🙏';
+ fly('🍬','50%','55%','75%','25%');
+ [['4%','#1f7a6d','#ff6f91'],['74%','#5b3bb5','#ffd66b']].forEach(([x,d,s])=>{const f=document.createElement('div');f.className='friend';f.dataset.p='namaste';f.style.left=x;f.innerHTML=person(d,s);app.append(f)});
+ $('n1').hidden=false;
+}
+function fly(icon,x1,y1,x2,y2){
+ const f=document.createElement('span');f.className='fly';f.textContent=icon;f.style.left=x1;f.style.top=y1;app.append(f);
+ f.offsetWidth;f.style.left=x2;f.style.top=y2;return f;
+}
+function garden(){
+ const bed=document.createElement('div');bed.className='bed';
+ ['🌹','🌻','🌷','🌸','🌺'].forEach(i=>{const b=document.createElement('button');b.textContent=i;
+ b.onclick=()=>{document.querySelectorAll('.fly').forEach(e=>e.remove());girl.dataset.p='hold';
+  const r=b.getBoundingClientRect(),a=app.getBoundingClientRect(),g=girl.getBoundingClientRect();
+  fly(i,r.left-a.left+'px',r.top-a.top+'px',g.left-a.left+g.width/2-20+'px',g.top-a.top+g.height*.43+'px');$('n2').hidden=false};
+ bed.append(b)});
+ app.append(bed);
+}
+function wish(b){b.disabled=true;const d=fly('🏮','46%','60%','46%','-10%');d.style.transitionDuration='5s';d.style.top='-10%';
+ setTimeout(()=>{rain(['✨','⭐']);$('n3').hidden=false},3000)}
+let tries=0;
+function nope(){
+ tries++;const no=$('no');
+ $('yes').style.transform=`scale(${1+Math.min(tries,8)*.15})`;
+ no.style.transform=`translate(${Math.random()*200-100}px,${80+Math.random()*200}px) scale(${Math.max(.5,1-tries*.08)})`;
+}
+async function send(){
+ const name=$('name').value.trim(), st=$('status');
+ if(!name){st.textContent='Pehle nickname likhiye';return}
+ if(!SHEET_URL){st.textContent='Sheet abhi judi nahi hai';return}
+ $('send').disabled=true;st.textContent='Bhej rahe hain...';
+ try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({name})});st.textContent='Bhej diya! 💖'}
+ catch(e){st.textContent='Nahi gaya. Internet check karke dobara bhejein';$('send').disabled=false}
+}
+walk('calc(50% - 75px)','namaste');
+</script>
+</body>
+</html>
